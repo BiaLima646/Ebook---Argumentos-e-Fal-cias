@@ -1,0 +1,140 @@
+[gd_scene load_steps=7 format=3 uid="uid://cur0f1c6ckqfu"]
+
+[ext_resource type="Script" uid="uid://dxu5d0rxcqsnd" path="res://Scripts/Capa.gd" id="1_4mrrl"]
+[ext_resource type="Texture2D" uid="uid://cdfd7i14jutfc" path="res://Imagens/capa (1).png" id="1_k8ds3"]
+[ext_resource type="Texture2D" uid="uid://bshijnp5t02iw" path="res://Imagens/desatiivadoBranco-removebg-preview.png" id="2_dxa34"]
+[ext_resource type="Texture2D" uid="uid://cu282scm8ry6q" path="res://Imagens/ÍconeSom_Redimensionado.png" id="3_4mrrl"]
+[ext_resource type="Texture2D" uid="uid://ch0tyl5xroa4m" path="res://Imagens/ProximoAnterior_Redimensionado.png" id="4_dxa34"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1514o"]
+
+[node name="Capa" type="Control" node_paths=PackedStringArray("icone_proxima", "icone_anterior", "icone_audio")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4mrrl")
+icone_proxima = NodePath("HBoxContainer/MarginContainer/HBox_Botoes/ContainerProximo/IconeProximo")
+icone_anterior = NodePath("HBoxContainer/MarginContainer/HBox_Botoes/ContainerAnterior/Icone_Anterior")
+icone_audio = NodePath("HBoxContainer/MarginContainer/HBox_Botoes/ContainerAudio/Icone_Audio")
+icone_audio_desativado = ExtResource("2_dxa34")
+icone_audio_ativado = ExtResource("3_4mrrl")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_k8ds3")
+stretch_mode = 6
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TextureRect"]
+layout_direction = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Titulo" type="Label" parent="TextureRect/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.03137255, 0.039215688, 1)
+theme_override_font_sizes/font_size = 58
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1514o")
+text = "		 ARGUMENTOS E FALÁCIAS"
+
+[node name="Autor_Semestre" type="Label" parent="TextureRect/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.011764706, 0.003921569, 0.011764706, 1)
+theme_override_font_sizes/font_size = 28
+text = "      Beatriz Eduarda Lima Santos - 2025.2"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_direction = 4
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -48.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 20
+
+[node name="HBox_Botoes" type="HBoxContainer" parent="HBoxContainer/MarginContainer"]
+custom_minimum_size = Vector2(48, 48)
+layout_direction = 1
+layout_mode = 2
+
+[node name="ContainerAnterior" type="VBoxContainer" parent="HBoxContainer/MarginContainer/HBox_Botoes"]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="Icone_Anterior" type="TextureButton" parent="HBoxContainer/MarginContainer/HBox_Botoes/ContainerAnterior"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+
+[node name="Anterior" type="Label" parent="HBoxContainer/MarginContainer/HBox_Botoes/ContainerAnterior"]
+layout_mode = 2
+
+[node name="Spacer_Left" type="Control" parent="HBoxContainer/MarginContainer/HBox_Botoes"]
+custom_minimum_size = Vector2(210, 20)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ContainerAudio" type="VBoxContainer" parent="HBoxContainer/MarginContainer/HBox_Botoes"]
+custom_minimum_size = Vector2(64, 64)
+layout_direction = 4
+layout_mode = 2
+size_flags_horizontal = 8
+alignment = 1
+
+[node name="Icone_Audio" type="TextureButton" parent="HBoxContainer/MarginContainer/HBox_Botoes/ContainerAudio"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+texture_normal = ExtResource("3_4mrrl")
+stretch_mode = 4
+
+[node name="Ativar_Desativar" type="Label" parent="HBoxContainer/MarginContainer/HBox_Botoes/ContainerAudio"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Ativar/Desativar"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Spacer_right" type="Control" parent="HBoxContainer/MarginContainer/HBox_Botoes"]
+custom_minimum_size = Vector2(210, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ContainerProximo" type="VBoxContainer" parent="HBoxContainer/MarginContainer/HBox_Botoes"]
+custom_minimum_size = Vector2(64, 0.64)
+layout_mode = 2
+size_flags_horizontal = 8
+alignment = 1
+
+[node name="IconeProximo" type="TextureButton" parent="HBoxContainer/MarginContainer/HBox_Botoes/ContainerProximo"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture_normal = ExtResource("4_dxa34")
+stretch_mode = 4
+
+[node name="Proximo" type="Label" parent="HBoxContainer/MarginContainer/HBox_Botoes/ContainerProximo"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Próximo"

@@ -1,0 +1,182 @@
+[gd_scene load_steps=11 format=3 uid="uid://ch0kndmp2sfeg"]
+
+[ext_resource type="Script" uid="uid://c3p2rwyqgkuu6" path="res://Scripts/Contracapa.gd" id="1_o0jep"]
+[ext_resource type="Texture2D" uid="uid://c11pnf0edb4n1" path="res://Imagens/Paginas_Brancas_Redimensionada.jpg" id="2_fsep6"]
+[ext_resource type="Texture2D" uid="uid://bupojs72tw4ka" path="res://Imagens/AudioDesativadoPreto.png" id="2_pba0p"]
+[ext_resource type="Texture2D" uid="uid://dihun106pdcx0" path="res://Imagens/IconeSetaPreto_Redimensionado.png" id="3_pba0p"]
+[ext_resource type="Texture2D" uid="uid://dpkp6jvradxvj" path="res://Imagens/IconeAudioPreto_Redimensionado.png" id="4_kj20q"]
+[ext_resource type="Texture2D" uid="uid://lgadhhoijyv3" path="res://Imagens/inicio__1_-removebg-preview.png" id="5_i3p3i"]
+[ext_resource type="FontFile" uid="uid://dew2t27qrgx4r" path="res://Fontes/Tokyo.ttf" id="7_pba0p"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5gm50"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_pba0p"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kj20q"]
+texture = SubResource("CanvasTexture_pba0p")
+
+[node name="Contracapa" type="Control" node_paths=PackedStringArray("icone_proxima", "icone_anterior", "icone_audio")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -5.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_o0jep")
+icone_proxima = NodePath("HBoxContainer2/MarginContainer/HBox_Botoes/ContainerInicio/IconeInicio")
+icone_anterior = NodePath("HBoxContainer2/MarginContainer/HBox_Botoes/ContainerAnterior/Icone_Anterior")
+icone_audio = NodePath("HBoxContainer2/MarginContainer/HBox_Botoes/ContainerAudio/Icone_Audio")
+icone_audio_desativado = ExtResource("2_pba0p")
+icone_audio_ativado = ExtResource("4_kj20q")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 5.0
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_fsep6")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="."]
+layout_direction = 4
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -48.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer2"]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 20
+
+[node name="HBox_Botoes" type="HBoxContainer" parent="HBoxContainer2/MarginContainer"]
+custom_minimum_size = Vector2(48, 48)
+layout_direction = 1
+layout_mode = 2
+
+[node name="ContainerAnterior" type="VBoxContainer" parent="HBoxContainer2/MarginContainer/HBox_Botoes"]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="Icone_Anterior" type="TextureButton" parent="HBoxContainer2/MarginContainer/HBox_Botoes/ContainerAnterior"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture_normal = ExtResource("3_pba0p")
+flip_h = true
+
+[node name="Anterior" type="Label" parent="HBoxContainer2/MarginContainer/HBox_Botoes/ContainerAnterior"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.07058824, 0, 1)
+theme_override_font_sizes/font_size = 22
+text = "Anterior"
+
+[node name="Spacer_Left" type="Control" parent="HBoxContainer2/MarginContainer/HBox_Botoes"]
+custom_minimum_size = Vector2(190, 20)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ContainerAudio" type="VBoxContainer" parent="HBoxContainer2/MarginContainer/HBox_Botoes"]
+custom_minimum_size = Vector2(64, 64)
+layout_direction = 4
+layout_mode = 2
+size_flags_horizontal = 8
+alignment = 1
+
+[node name="Icone_Audio" type="TextureButton" parent="HBoxContainer2/MarginContainer/HBox_Botoes/ContainerAudio"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+texture_normal = ExtResource("4_kj20q")
+stretch_mode = 4
+
+[node name="Ativar_Desativar" type="Label" parent="HBoxContainer2/MarginContainer/HBox_Botoes/ContainerAudio"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 22
+text = "Ativar/Desativar"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Spacer_right" type="Control" parent="HBoxContainer2/MarginContainer/HBox_Botoes"]
+custom_minimum_size = Vector2(190, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ContainerInicio" type="VBoxContainer" parent="HBoxContainer2/MarginContainer/HBox_Botoes"]
+custom_minimum_size = Vector2(64, 0.64)
+layout_mode = 2
+size_flags_horizontal = 8
+alignment = 1
+
+[node name="IconeInicio" type="TextureButton" parent="HBoxContainer2/MarginContainer/HBox_Botoes/ContainerInicio"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+texture_normal = ExtResource("5_i3p3i")
+stretch_mode = 4
+
+[node name="Início" type="Label" parent="HBoxContainer2/MarginContainer/HBox_Botoes/ContainerInicio"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5gm50")
+text = "Inicio
+"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 39.0
+offset_top = 23.0
+offset_right = 725.0
+offset_bottom = 139.0
+
+[node name="Label" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.007843138, 0, 1)
+theme_override_fonts/font = ExtResource("7_pba0p")
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = SubResource("StyleBoxTexture_kj20q")
+text = "ARGUMENTOS E FALÁCIAS"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 71.0
+offset_top = 97.0
+offset_right = 708.0
+offset_bottom = 443.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("7_pba0p")
+theme_override_font_sizes/normal_font_size = 50
+text = "Obrigada por chegar ao final desta jornada! O objetivo foi desvendar o mundo dos Argumentos e Falácias. Espero que tenha aprendido a identificar esses raciocínios e a construir argumentos mais sólidos!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 492.0
+offset_right = 578.0
+offset_bottom = 845.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 30
+theme_override_font_sizes/bold_font_size = 30
+theme_override_font_sizes/bold_italics_font_size = 30
+text = "Beatriz Eduarda Lima Santos - 2025.2
+Orientador: Prof. Ewerton Mendonça;
+Disciplina: Computação Gráfica e Sistemas Multimídia
+Referências
+COTRIM, Gilberto; FERNANDES, Mirna. Fundamentos de filosofia. 4. ed. São Paulo: Saraiva, 2016."

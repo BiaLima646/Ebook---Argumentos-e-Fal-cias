@@ -1,0 +1,198 @@
+[gd_scene load_steps=11 format=3 uid="uid://cdm5oe1d07rcc"]
+
+[ext_resource type="Script" uid="uid://cd7ncootrwtty" path="res://Scripts/Pagina2.gd" id="1_sas1n"]
+[ext_resource type="Texture2D" uid="uid://c11pnf0edb4n1" path="res://Imagens/Paginas_Brancas_Redimensionada.jpg" id="2_xmpcf"]
+[ext_resource type="FontFile" uid="uid://dew2t27qrgx4r" path="res://Fontes/Tokyo.ttf" id="3_bxh5q"]
+[ext_resource type="Texture2D" uid="uid://c4jvv84j6p0hp" path="res://Imagens/IconeBalanca.png" id="3_nux2c"]
+[ext_resource type="Script" uid="uid://dbotxmpoyiwbe" path="res://Scripts/BlocosArrastaveis_Pagina2/bloco_premissa_1.gd" id="4_nux2c"]
+[ext_resource type="Script" uid="uid://c6idemtv4ar70" path="res://Scripts/BlocosArrastaveis_Pagina2/bloco_premissa_2.gd" id="5_nndl5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nndl5"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_nhe15"]
+line_spacing = 1.0
+paragraph_spacing = 2.0
+font_size = 24
+font_color = Color(0, 0.007843138, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bxh5q"]
+bg_color = Color(0.47433186, 0.0014233226, 0.6672591, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nux2c"]
+
+[node name="Pagina2" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_sas1n")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_xmpcf")
+
+[node name="ConteudoPrincipal" type="MarginContainer" parent="."]
+layout_mode = 0
+offset_right = 400.0
+offset_bottom = 563.0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="LayoutColunas" type="HBoxContainer" parent="ConteudoPrincipal"]
+clip_contents = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+alignment = 1
+
+[node name="ColunaTexto" type="VBoxContainer" parent="ConteudoPrincipal/LayoutColunas"]
+custom_minimum_size = Vector2(400, 400)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.0
+
+[node name="texto" type="Label" parent="ConteudoPrincipal/LayoutColunas/ColunaTexto"]
+z_as_relative = false
+custom_minimum_size = Vector2(400, 450)
+layout_direction = 2
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxEmpty_nndl5")
+text = "
+
+Um argumento é um conjunto de afirmações, onde uma delas, a conclusão (Resultado final), é suportada pelas outras, chamadas de premissas (Pesos combinados para se chegar ao resultado esperado). Para um argumento ser considerado lógico, a relação entre as premissas e a conclusão precisa ser sólida. O papel das premissas é fornecer a evidência ou as razões para acreditarmos que a conclusão é verdadeira."
+label_settings = SubResource("LabelSettings_nhe15")
+autowrap_mode = 2
+
+[node name="ColunaInterativa" type="VBoxContainer" parent="ConteudoPrincipal/LayoutColunas"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Instruções" type="Label" parent="ConteudoPrincipal/LayoutColunas/ColunaInterativa"]
+custom_minimum_size = Vector2(80, 350)
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_colors/font_color = Color(0.011764706, 0.02745098, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "Sabendo disso, arraste 
+os pesos e o resultado para o lugar correto na balança para que a mesma fique estável!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
+
+[node name="ContainerSuperior" type="VBoxContainer" parent="ConteudoPrincipal/LayoutColunas/ColunaInterativa"]
+layout_mode = 2
+
+[node name="ContainerBalança" type="TextureRect" parent="ConteudoPrincipal/LayoutColunas/ColunaInterativa"]
+clip_contents = true
+custom_minimum_size = Vector2(345, 900)
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("3_nux2c")
+expand_mode = 1
+stretch_mode = 3
+
+[node name="EspaçadorFinal" type="Control" parent="ConteudoPrincipal/LayoutColunas/ColunaInterativa"]
+layout_mode = 2
+
+[node name="CanvasLayer_Blocos" type="CanvasLayer" parent="ConteudoPrincipal/LayoutColunas/ColunaInterativa"]
+
+[node name="Bloco_Premissa_1" type="PanelContainer" parent="ConteudoPrincipal/LayoutColunas/ColunaInterativa/CanvasLayer_Blocos"]
+custom_minimum_size = Vector2(200, 100)
+anchors_preset = -1
+anchor_left = 0.739
+anchor_top = 0.348
+anchor_right = 0.819
+anchor_bottom = 0.348
+offset_left = -78.49603
+offset_top = -57.0
+offset_right = 53.919983
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bxh5q")
+script = ExtResource("4_nux2c")
+
+[node name="Label" type="Label" parent="ConteudoPrincipal/LayoutColunas/ColunaInterativa/CanvasLayer_Blocos/Bloco_Premissa_1"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = " “Sócrates é mortal”"
+
+[node name="Bloco_Premissa_2" type="PanelContainer" parent="ConteudoPrincipal/LayoutColunas/ColunaInterativa/CanvasLayer_Blocos"]
+custom_minimum_size = Vector2(250, 100)
+anchors_preset = -1
+anchor_left = 0.13
+anchor_top = 0.634
+anchor_right = 0.188
+anchor_bottom = 0.634
+offset_left = -78.49603
+offset_top = -62.119995
+offset_right = 189.24797
+offset_bottom = 50.0
+size_flags_stretch_ratio = 0.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_bxh5q")
+script = ExtResource("5_nndl5")
+
+[node name="Label" type="Label" parent="ConteudoPrincipal/LayoutColunas/ColunaInterativa/CanvasLayer_Blocos/Bloco_Premissa_2"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "“Todos os seres humanos são mortais”"
+
+[node name="Bloco_Premissa_3" type="PanelContainer" parent="ConteudoPrincipal/LayoutColunas/ColunaInterativa/CanvasLayer_Blocos"]
+custom_minimum_size = Vector2(300, 100)
+anchors_preset = -1
+anchor_top = 0.578
+anchor_right = 0.031
+anchor_bottom = 0.613
+offset_left = 67.0
+offset_top = 325.0
+offset_right = -1640.0
+offset_bottom = -1284.0
+size_flags_stretch_ratio = 0.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_bxh5q")
+
+[node name="Label" type="Label" parent="ConteudoPrincipal/LayoutColunas/ColunaInterativa/CanvasLayer_Blocos/Bloco_Premissa_3"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "“Sócrates é um ser humano”"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 11.0
+offset_right = -25.0
+offset_bottom = 11.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Titulo" type="Label" parent="VBoxContainer"]
+modulate = Color(0.039215688, 0.003921569, 0, 1)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0.0054585263, 0.0047803456, 0.0037386238, 0)
+theme_override_colors/font_outline_color = Color(0, 0.003921569, 0.007843138, 1)
+theme_override_fonts/font = ExtResource("3_bxh5q")
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxEmpty_nux2c")
+text = "	O QUE É UM ARGUMENTO? "
+horizontal_alignment = 1
+vertical_alignment = 3

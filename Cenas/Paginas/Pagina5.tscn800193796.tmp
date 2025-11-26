@@ -1,0 +1,392 @@
+[gd_scene load_steps=21 format=3 uid="uid://cwpv7nw0neppq"]
+
+[ext_resource type="Texture2D" uid="uid://c11pnf0edb4n1" path="res://Imagens/Paginas_Brancas_Redimensionada.jpg" id="1_hqnqr"]
+[ext_resource type="Script" uid="uid://b7ap34mokxlrv" path="res://Scripts/Pagina5.gd" id="1_u1kij"]
+[ext_resource type="Texture2D" uid="uid://bupojs72tw4ka" path="res://Imagens/AudioDesativadoPreto.png" id="2_0uaxf"]
+[ext_resource type="Texture2D" uid="uid://dihun106pdcx0" path="res://Imagens/IconeSetaPreto_Redimensionado.png" id="2_u1kij"]
+[ext_resource type="Texture2D" uid="uid://dpkp6jvradxvj" path="res://Imagens/IconeAudioPreto_Redimensionado.png" id="3_0uaxf"]
+[ext_resource type="Texture2D" uid="uid://dqt3xqjxsly4o" path="res://Imagens/CandidatoA-red.png" id="5_wuhl2"]
+[ext_resource type="FontFile" uid="uid://dew2t27qrgx4r" path="res://Fontes/Tokyo.ttf" id="6_tg4e1"]
+[ext_resource type="Texture2D" uid="uid://bvieq3c7yt8pk" path="res://Imagens/CandidatoB-red.png" id="6_tn35l"]
+[ext_resource type="Texture2D" uid="uid://b40awt7egmqa1" path="res://Imagens/SetaIndc.png" id="7_ilmqq"]
+[ext_resource type="Texture2D" uid="uid://wp2itvekj8i" path="res://Imagens/Espantalho/EspantalhoCompleto-SemFundo.png" id="7_o8sea"]
+[ext_resource type="Texture2D" uid="uid://bninp1qg0adqr" path="res://Imagens/Espantalho/EspantalhoCorpo.png" id="8_6axon"]
+[ext_resource type="Texture2D" uid="uid://dstfc2nav4a0n" path="res://Imagens/Espantalho/CabecaEspantalho.png" id="9_7lvq3"]
+[ext_resource type="Texture2D" uid="uid://djd2b8dwrjm0x" path="res://Imagens/Espantalho/BracoDireitoEspantalho.png" id="10_pyn3h"]
+[ext_resource type="Texture2D" uid="uid://cj8pbjfgmkl7e" path="res://Imagens/ImagensDebate/BalaoFala__1_.png" id="11_dxxuc"]
+[ext_resource type="Texture2D" uid="uid://b6ucypxgirrxb" path="res://Imagens/Espantalho/BracoEsquerdoEspantalho.png" id="11_ls567"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_crjnm"]
+
+[sub_resource type="Animation" id="Animation_6axon"]
+resource_name = "CairLentamente"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Corpo:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3.0666666),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 30)]
+}
+
+[sub_resource type="Animation" id="Animation_7lvq3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Corpo:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pyn3h"]
+_data = {
+&"CairLentamente": SubResource("Animation_6axon"),
+&"RESET": SubResource("Animation_7lvq3")
+}
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5gm50"]
+
+[node name="Pagina5" type="Control" node_paths=PackedStringArray("icone_proxima", "icone_anterior", "icone_audio")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_u1kij")
+icone_proxima = NodePath("HBoxContainer2/MarginContainer/HBox_Botoes/ContainerProximo/IconeProximo")
+icone_anterior = NodePath("HBoxContainer2/MarginContainer/HBox_Botoes/ContainerAnterior/Icone_Anterior")
+icone_audio = NodePath("HBoxContainer2/MarginContainer/HBox_Botoes/ContainerAudio/Icone_Audio")
+icone_audio_desativado = ExtResource("2_0uaxf")
+icone_audio_ativado = ExtResource("3_0uaxf")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_hqnqr")
+
+[node name="HeaderContainer" type="MarginContainer" parent="."]
+layout_mode = 0
+offset_left = 702.0
+offset_top = -2.0
+offset_right = 762.0
+offset_bottom = 58.0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HeaderContainer"]
+layout_mode = 2
+
+[node name="NumeroPagina" type="Label" parent="HeaderContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+text = "5
+"
+
+[node name="ConteudoContainer" type="MarginContainer" parent="."]
+layout_direction = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 420.0
+offset_right = -11.0
+offset_bottom = -104.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="CorpoDaPagina" type="VBoxContainer" parent="ConteudoContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="AreaInterativa" type="Control" parent="ConteudoContainer/CorpoDaPagina"]
+custom_minimum_size = Vector2(700, 500)
+layout_mode = 2
+
+[node name="ControleDebate" type="HBoxContainer" parent="ConteudoContainer/CorpoDaPagina/AreaInterativa"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_right = -267.0
+offset_bottom = -200.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="candidatoA" type="TextureRect" parent="ConteudoContainer/CorpoDaPagina/AreaInterativa/ControleDebate"]
+custom_minimum_size = Vector2(400, 200)
+layout_mode = 2
+texture = ExtResource("5_wuhl2")
+
+[node name="CandidatoB" type="TextureRect" parent="ConteudoContainer/CorpoDaPagina/AreaInterativa/ControleDebate"]
+custom_minimum_size = Vector2(0.1, 0)
+layout_mode = 2
+texture = ExtResource("6_tn35l")
+flip_h = true
+
+[node name="Area2DCandidadoA" type="Area2D" parent="ConteudoContainer/CorpoDaPagina/AreaInterativa/ControleDebate"]
+position = Vector2(204, 47)
+
+[node name="Area2DCandidatoB" type="Area2D" parent="ConteudoContainer/CorpoDaPagina/AreaInterativa/ControleDebate"]
+position = Vector2(519, 84)
+
+[node name="PanelContainer" type="PanelContainer" parent="ConteudoContainer/CorpoDaPagina/AreaInterativa"]
+layout_mode = 0
+offset_left = 419.0
+offset_top = 208.0
+offset_right = 735.0
+offset_bottom = 483.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_crjnm")
+
+[node name="Espantalho_Placeholder" type="TextureRect" parent="ConteudoContainer/CorpoDaPagina/AreaInterativa/PanelContainer"]
+layout_mode = 2
+texture = ExtResource("7_o8sea")
+expand_mode = 1
+
+[node name="Corpo" type="RigidBody2D" parent="ConteudoContainer/CorpoDaPagina/AreaInterativa/PanelContainer/Espantalho_Placeholder"]
+
+[node name="Contornodocorpo" type="CollisionShape2D" parent="ConteudoContainer/CorpoDaPagina/AreaInterativa/PanelContainer/Espantalho_Placeholder/Corpo"]
+
+[node name="Sprite2D" type="Sprite2D" parent="ConteudoContainer/CorpoDaPagina/AreaInterativa/PanelContainer/Espantalho_Placeholder/Corpo"]
+position = Vector2(156.00002, 189)
+scale = Vector2(0.42799997, 0.38600007)
+texture = ExtResource("8_6axon")
+
+[node name="Cabeça" type="RigidBody2D" parent="ConteudoContainer/CorpoDaPagina/AreaInterativa/PanelContainer/Espantalho_Placeholder"]
+
+[node name="Contornocabeca" type="CollisionShape2D" parent="ConteudoContainer/CorpoDaPagina/AreaInterativa/PanelContainer/Espantalho_Placeholder/Cabeça"]
+
+[node name="Sprite2D" type="Sprite2D" parent="ConteudoContainer/CorpoDaPagina/AreaInterativa/PanelContainer/Espantalho_Placeholder/Cabeça"]
+position = Vector2(162, 92.50001)
+scale = Vector2(0.3007917, 0.19999997)
+texture = ExtResource("9_7lvq3")
+
+[node name="BracoEsquerdo" type="RigidBody2D" parent="ConteudoContainer/CorpoDaPagina/AreaInterativa/PanelContainer/Espantalho_Placeholder"]
+
+[node name="ContornobracoEsquerdo" type="CollisionShape2D" parent="ConteudoContainer/CorpoDaPagina/AreaInterativa/PanelContainer/Espantalho_Placeholder/BracoEsquerdo"]
+
+[node name="Sprite2D" type="Sprite2D" parent="ConteudoContainer/CorpoDaPagina/AreaInterativa/PanelContainer/Espantalho_Placeholder/BracoEsquerdo"]
+position = Vector2(244.87502, 196.75002)
+scale = Vector2(0.18213286, 0.27652356)
+texture = ExtResource("11_ls567")
+
+[node name="BracoDireito" type="RigidBody2D" parent="ConteudoContainer/CorpoDaPagina/AreaInterativa/PanelContainer/Espantalho_Placeholder"]
+
+[node name="ContornoBracoDireito" type="CollisionShape2D" parent="ConteudoContainer/CorpoDaPagina/AreaInterativa/PanelContainer/Espantalho_Placeholder/BracoDireito"]
+
+[node name="Sprite2D" type="Sprite2D" parent="ConteudoContainer/CorpoDaPagina/AreaInterativa/PanelContainer/Espantalho_Placeholder/BracoDireito"]
+position = Vector2(68.00004, 189.5)
+scale = Vector2(0.28405803, 0.33715576)
+texture = ExtResource("10_pyn3h")
+
+[node name="AnimadorEspantalho" type="AnimationPlayer" parent="ConteudoContainer/CorpoDaPagina/AreaInterativa/PanelContainer/Espantalho_Placeholder"]
+libraries = {
+&"": SubResource("AnimationLibrary_pyn3h")
+}
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+layout_direction = 3
+layout_mode = 0
+offset_left = 73.0
+offset_top = 10.0
+offset_right = 668.0
+offset_bottom = 57.0
+theme_override_colors/default_color = Color(0.039215688, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("6_tg4e1")
+theme_override_font_sizes/normal_font_size = 45
+text = "A Falácia Do Espantalho"
+
+[node name="TextoPrincipal" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 54.0
+offset_right = 478.0
+offset_bottom = 282.0
+theme_override_colors/default_color = Color(0.03137255, 0.015686275, 0, 1)
+theme_override_font_sizes/normal_font_size = 20
+text = "A Falácia do Espantalho ocorre quando, em um debate, a pessoa distorce, exagera ou até mesmo inventa um argumento de seu oponente para torná-lo mais fácil de atacar e refutar. Em vez de responder à posição real do adversário, ela cria uma versão falsa e fraca ('um espantalho') para derrubá-la facilmente."
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.052
+anchor_bottom = 0.039
+offset_left = 483.0
+offset_top = 64.0
+offset_right = 713.064
+offset_bottom = 254.064
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 20
+text = "Com base na explicação, dê múltiplos toques (Gesto de pinça) em cada um dos candidatos, fazendo com que o candidato correto ganhe o debate e derrube de uma vez por todas a falácia do espantalho"
+
+[node name="SetaIndicativa" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.077
+anchor_bottom = 0.020000001
+offset_left = 441.99997
+offset_top = 112.999985
+offset_right = 528.28894
+offset_bottom = 243.78508
+rotation = -1.6266469
+texture = ExtResource("7_ilmqq")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="."]
+layout_direction = 4
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -29.0
+offset_top = -139.0
+offset_right = 29.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer2"]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 20
+
+[node name="HBox_Botoes" type="HBoxContainer" parent="HBoxContainer2/MarginContainer"]
+custom_minimum_size = Vector2(48, 48)
+layout_direction = 1
+layout_mode = 2
+
+[node name="ContainerAnterior" type="VBoxContainer" parent="HBoxContainer2/MarginContainer/HBox_Botoes"]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="Icone_Anterior" type="TextureButton" parent="HBoxContainer2/MarginContainer/HBox_Botoes/ContainerAnterior"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture_normal = ExtResource("2_u1kij")
+flip_h = true
+
+[node name="Anterior" type="Label" parent="HBoxContainer2/MarginContainer/HBox_Botoes/ContainerAnterior"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.07058824, 0, 1)
+theme_override_font_sizes/font_size = 22
+text = "Anterior"
+
+[node name="Spacer_Left" type="Control" parent="HBoxContainer2/MarginContainer/HBox_Botoes"]
+custom_minimum_size = Vector2(190, 20)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ContainerAudio" type="VBoxContainer" parent="HBoxContainer2/MarginContainer/HBox_Botoes"]
+custom_minimum_size = Vector2(64, 64)
+layout_direction = 4
+layout_mode = 2
+size_flags_horizontal = 8
+alignment = 1
+
+[node name="Icone_Audio" type="TextureButton" parent="HBoxContainer2/MarginContainer/HBox_Botoes/ContainerAudio"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+texture_normal = ExtResource("3_0uaxf")
+stretch_mode = 4
+
+[node name="Ativar_Desativar" type="Label" parent="HBoxContainer2/MarginContainer/HBox_Botoes/ContainerAudio"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 22
+text = "Ativar/Desativar"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Spacer_right" type="Control" parent="HBoxContainer2/MarginContainer/HBox_Botoes"]
+custom_minimum_size = Vector2(190, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ContainerProximo" type="VBoxContainer" parent="HBoxContainer2/MarginContainer/HBox_Botoes"]
+custom_minimum_size = Vector2(64, 0.64)
+layout_mode = 2
+size_flags_horizontal = 8
+alignment = 1
+
+[node name="IconeProximo" type="TextureButton" parent="HBoxContainer2/MarginContainer/HBox_Botoes/ContainerProximo"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture_normal = ExtResource("2_u1kij")
+stretch_mode = 4
+
+[node name="Proximo" type="Label" parent="HBoxContainer2/MarginContainer/HBox_Botoes/ContainerProximo"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5gm50")
+text = "Próximo"
+
+[node name="BalaoFala1" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 498.99997
+offset_top = 229.99998
+offset_right = 830.0
+offset_bottom = 502.0
+rotation = 0.29496065
+texture = ExtResource("11_dxxuc")
+
+[node name="FalaIncorreta" type="Label" parent="BalaoFala1"]
+layout_mode = 0
+offset_left = 71.01217
+offset_top = 65.17112
+offset_right = 262.01215
+offset_bottom = 244.17111
+rotation = -0.29496065
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Então todos devem trabalhar quando quiserem, acabando com a coordenação das equipes e com os prazos de entrega dos projetos."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="BalaoFala2" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 57.0
+offset_top = 248.0
+offset_right = 355.0
+offset_bottom = 473.0
+texture = ExtResource("11_dxxuc")
+
+[node name="FalaCorreta" type="Label" parent="BalaoFala2"]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 14.0
+offset_right = 266.0
+offset_bottom = 201.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Para a saúde dos funcionários, a empresa deve ter um horário de trabalho flexível em vez de fixo."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

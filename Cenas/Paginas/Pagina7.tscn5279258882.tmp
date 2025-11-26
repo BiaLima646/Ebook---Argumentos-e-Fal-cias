@@ -1,0 +1,288 @@
+[gd_scene load_steps=18 format=3 uid="uid://phr6uq5wugjd"]
+
+[ext_resource type="Texture2D" uid="uid://c11pnf0edb4n1" path="res://Imagens/Paginas_Brancas_Redimensionada.jpg" id="1_niiui"]
+[ext_resource type="Texture2D" uid="uid://dihun106pdcx0" path="res://Imagens/IconeSetaPreto_Redimensionado.png" id="2_fyuk0"]
+[ext_resource type="Texture2D" uid="uid://bupojs72tw4ka" path="res://Imagens/AudioDesativadoPreto.png" id="2_gcd2p"]
+[ext_resource type="Texture2D" uid="uid://dpkp6jvradxvj" path="res://Imagens/IconeAudioPreto_Redimensionado.png" id="3_gcd2p"]
+[ext_resource type="Script" uid="uid://m6ru1kyqybqg" path="res://Scripts/Pagina7.gd" id="4_fyuk0"]
+[ext_resource type="FontFile" uid="uid://dew2t27qrgx4r" path="res://Fontes/Tokyo.ttf" id="6_cjyam"]
+[ext_resource type="Texture2D" uid="uid://bseevwbx036xp" path="res://Imagens/FundoDeArgs.jpg" id="7_p3w10"]
+[ext_resource type="Texture2D" uid="uid://cd8tpadlf26iv" path="res://Imagens/BolaBasquete-red.png" id="8_yo0ei"]
+[ext_resource type="Texture2D" uid="uid://lreke2g103u8" path="res://Imagens/CestaBasquete-red.png" id="9_2gv6g"]
+[ext_resource type="Texture2D" uid="uid://ciujsfuejvnv8" path="res://Imagens/Abajur.png" id="10_vi3rk"]
+[ext_resource type="Texture2D" uid="uid://c7yk8eusdxjlk" path="res://Imagens/AbajurAceso.png" id="11_yo0ei"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5gm50"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2gv6g"]
+radius = 51.971146
+
+[sub_resource type="Animation" id="Animation_i3t1q"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("luz:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("10_vi3rk")]
+}
+
+[sub_resource type="Animation" id="Animation_vi3rk"]
+resource_name = "piscar"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("luz:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.21, 0.5, 0.7, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("10_vi3rk"), ExtResource("11_yo0ei"), ExtResource("11_yo0ei"), ExtResource("10_vi3rk"), ExtResource("11_yo0ei")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_38kpn"]
+_data = {
+&"RESET": SubResource("Animation_i3t1q"),
+&"piscar": SubResource("Animation_vi3rk")
+}
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7nbg8"]
+radius = 58.0
+height = 204.0
+
+[node name="Pagina7" type="Control" node_paths=PackedStringArray("icone_proxima", "icone_anterior", "icone_audio", "bola_node", "cesta_node", "cesta_area")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_fyuk0")
+icone_proxima = NodePath("HBoxContainer2/MarginContainer/HBox_Botoes/ContainerProximo/IconeProximo")
+icone_anterior = NodePath("HBoxContainer2/MarginContainer/HBox_Botoes/ContainerAnterior/Icone_Anterior")
+icone_audio = NodePath("HBoxContainer2/MarginContainer/HBox_Botoes/ContainerAudio/Icone_Audio")
+icone_audio_desativado = ExtResource("2_gcd2p")
+icone_audio_ativado = ExtResource("3_gcd2p")
+bola_node = NodePath("Bola")
+cesta_node = NodePath("Cesta")
+cesta_area = NodePath("CestaArea")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_niiui")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="."]
+layout_direction = 4
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -48.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer2"]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 20
+
+[node name="HBox_Botoes" type="HBoxContainer" parent="HBoxContainer2/MarginContainer"]
+custom_minimum_size = Vector2(48, 48)
+layout_direction = 1
+layout_mode = 2
+
+[node name="ContainerAnterior" type="VBoxContainer" parent="HBoxContainer2/MarginContainer/HBox_Botoes"]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="Icone_Anterior" type="TextureButton" parent="HBoxContainer2/MarginContainer/HBox_Botoes/ContainerAnterior"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture_normal = ExtResource("2_fyuk0")
+flip_h = true
+
+[node name="Anterior" type="Label" parent="HBoxContainer2/MarginContainer/HBox_Botoes/ContainerAnterior"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.07058824, 0, 1)
+theme_override_font_sizes/font_size = 22
+text = "Anterior"
+
+[node name="Spacer_Left" type="Control" parent="HBoxContainer2/MarginContainer/HBox_Botoes"]
+custom_minimum_size = Vector2(190, 20)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ContainerAudio" type="VBoxContainer" parent="HBoxContainer2/MarginContainer/HBox_Botoes"]
+custom_minimum_size = Vector2(64, 64)
+layout_direction = 4
+layout_mode = 2
+size_flags_horizontal = 8
+alignment = 1
+
+[node name="Icone_Audio" type="TextureButton" parent="HBoxContainer2/MarginContainer/HBox_Botoes/ContainerAudio"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+texture_normal = ExtResource("3_gcd2p")
+stretch_mode = 4
+
+[node name="Ativar_Desativar" type="Label" parent="HBoxContainer2/MarginContainer/HBox_Botoes/ContainerAudio"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 22
+text = "Ativar/Desativar"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Spacer_right" type="Control" parent="HBoxContainer2/MarginContainer/HBox_Botoes"]
+custom_minimum_size = Vector2(190, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ContainerProximo" type="VBoxContainer" parent="HBoxContainer2/MarginContainer/HBox_Botoes"]
+custom_minimum_size = Vector2(64, 0.64)
+layout_mode = 2
+size_flags_horizontal = 8
+alignment = 1
+
+[node name="IconeProximo" type="TextureButton" parent="HBoxContainer2/MarginContainer/HBox_Botoes/ContainerProximo"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture_normal = ExtResource("2_fyuk0")
+stretch_mode = 4
+
+[node name="Proximo" type="Label" parent="HBoxContainer2/MarginContainer/HBox_Botoes/ContainerProximo"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5gm50")
+text = "Próximo"
+
+[node name="HeaderContainer" type="MarginContainer" parent="."]
+layout_mode = 0
+offset_left = 702.0
+offset_top = -2.0
+offset_right = 762.0
+offset_bottom = 58.0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HeaderContainer"]
+layout_mode = 2
+
+[node name="NumeroPagina" type="Label" parent="HeaderContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+text = "7
+"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = -48.0
+offset_top = -24.0
+offset_right = 774.0
+offset_bottom = 106.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("6_cjyam")
+theme_override_font_sizes/normal_font_size = 45
+text = "Falácia da Falsa Causalidade"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 77.0
+offset_right = 412.0
+offset_bottom = 427.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 20
+text = "A Falácia da Falsa Causalidade (Post hoc ergo propter hoc, 'depois disso, logo por causa disso') é um erro de raciocínio que ocorre quando presumimos que, se um evento acontece logo após o outro, o primeiro evento deve ter causado o segundo. A simples proximidade no tempo de dois eventos não é prova de uma relação de causa e efeito. Muitas vezes, os eventos são apenas uma coincidência ou causados por um terceiro fator."
+
+[node name="TextureRect2" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 412.0
+offset_top = 76.0
+offset_right = 753.0
+offset_bottom = 426.0
+texture = ExtResource("7_p3w10")
+
+[node name="Label" type="Label" parent="TextureRect2"]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 34.0
+offset_right = 301.0
+offset_bottom = 313.0
+theme_override_font_sizes/font_size = 20
+text = "Incline seu dispositivo de modo que ou a luz acenda ao toque da bola (causalidade) ou a bola acerte a cesta (se a luz acender independentemente do toque da bola)"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Bola" type="RigidBody2D" parent="."]
+physics_interpolation_mode = 1
+can_sleep = false
+freeze_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bola"]
+position = Vector2(366, 824)
+shape = SubResource("CircleShape2D_2gv6g")
+
+[node name="Sprite2D" type="Sprite2D" parent="Bola"]
+position = Vector2(367, 826.00006)
+scale = Vector2(0.48500004, 0.6133333)
+texture = ExtResource("8_yo0ei")
+
+[node name="Cesta" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 416.0
+offset_right = 236.0
+offset_bottom = 613.0
+texture = ExtResource("9_2gv6g")
+expand_mode = 1
+flip_h = true
+
+[node name="luz" type="TextureRect" parent="."]
+modulate = Color(0.93333334, 0.8980392, 0.05490196, 1)
+self_modulate = Color(0.9458082, 0.9671907, 0.19314396, 1)
+layout_mode = 0
+offset_left = 474.0
+offset_top = 396.0
+offset_right = 734.0
+offset_bottom = 592.0
+texture = ExtResource("10_vi3rk")
+expand_mode = 1
+
+[node name="LuzAnimacao" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_38kpn")
+}
+
+[node name="CestaArea" type="Area2D" parent="."]
+position = Vector2(126, 483)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CestaArea"]
+position = Vector2(10, 25)
+shape = SubResource("CapsuleShape2D_7nbg8")

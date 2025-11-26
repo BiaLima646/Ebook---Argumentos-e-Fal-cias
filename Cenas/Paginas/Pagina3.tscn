@@ -1,0 +1,389 @@
+[gd_scene load_steps=15 format=3 uid="uid://t6hagnsjs0y0"]
+
+[ext_resource type="Texture2D" uid="uid://c11pnf0edb4n1" path="res://Imagens/Paginas_Brancas_Redimensionada.jpg" id="1_5devq"]
+[ext_resource type="Script" uid="uid://xeer63vbyh28" path="res://Scripts/Pagina3.gd" id="1_o4m56"]
+[ext_resource type="Texture2D" uid="uid://dihun106pdcx0" path="res://Imagens/IconeSetaPreto_Redimensionado.png" id="2_o4m56"]
+[ext_resource type="Texture2D" uid="uid://bupojs72tw4ka" path="res://Imagens/AudioDesativadoPreto.png" id="2_rofln"]
+[ext_resource type="Texture2D" uid="uid://dpkp6jvradxvj" path="res://Imagens/IconeAudioPreto_Redimensionado.png" id="3_rofln"]
+[ext_resource type="FontFile" uid="uid://dew2t27qrgx4r" path="res://Fontes/Tokyo.ttf" id="6_5gm50"]
+[ext_resource type="Texture2D" uid="uid://bseevwbx036xp" path="res://Imagens/FundoDeArgs.jpg" id="7_nwxc4"]
+[ext_resource type="Texture2D" uid="uid://7i0musrv5m6" path="res://Imagens/RACHAAAADURAAA.png" id="8_3nqmq"]
+[ext_resource type="Texture2D" uid="uid://ckim5p1qcrkfp" path="res://Imagens/Circulo-redimensionado.png" id="8_55gro"]
+[ext_resource type="Texture2D" uid="uid://cj36bw2415f3f" path="res://Imagens/raiosPretos-redimensionada.png" id="9_gmlw4"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5gm50"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_6hllb"]
+particle_flag_disable_z = true
+emission_shape_offset = Vector3(0, 100, 0)
+emission_shape_scale = Vector3(300, -300, 1)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+spread = 70.0
+initial_velocity_min = 50.0
+initial_velocity_max = 50.0
+gravity = Vector3(0, 98, 0)
+damping_min = 30.000002
+damping_max = 30.000002
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_55gro"]
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(200, 100, 1)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+spread = 180.0
+initial_velocity_min = 200.0
+initial_velocity_max = 200.0
+gravity = Vector3(0, 98, 0)
+damping_min = 50.000004
+damping_max = 50.000004
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_3nqmq"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(120, 150, 1)
+spread = 180.0
+initial_velocity_min = 200.0
+initial_velocity_max = 200.0
+gravity = Vector3(0, 98, 0)
+damping_min = 50.000004
+damping_max = 50.000004
+
+[node name="Pagina3" type="Control" node_paths=PackedStringArray("icone_proxima", "icone_anterior", "icone_audio", "container_valido", "label_conteudo_valido", "label_forma_valido", "particles_valido", "container_invalido", "label_conteudo_invalido", "label_forma_invalido", "rachadura", "particles_invalido", "header_container", "texto_instrucoes", "particles_rachadura")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_o4m56")
+icone_proxima = NodePath("HBoxContainer2/MarginContainer/HBox_Botoes/ContainerProximo/IconeProximo")
+icone_anterior = NodePath("HBoxContainer2/MarginContainer/HBox_Botoes/ContainerAnterior/Icone_Anterior")
+icone_audio = NodePath("HBoxContainer2/MarginContainer/HBox_Botoes/ContainerAudio/Icone_Audio")
+icone_audio_desativado = ExtResource("2_rofln")
+icone_audio_ativado = ExtResource("3_rofln")
+container_valido = NodePath("VBoxConteudoPrincipal/HBoxArgumentos/ContainerArgValido")
+label_conteudo_valido = NodePath("VBoxConteudoPrincipal/HBoxArgumentos/ContainerArgValido/FundoFormaValido/LabelConteudoValido")
+label_forma_valido = NodePath("VBoxConteudoPrincipal/HBoxArgumentos/ContainerArgValido/FundoFormaValido/LabelFormaValido")
+particles_valido = NodePath("VBoxConteudoPrincipal/HBoxArgumentos/ContainerArgValido/ParticlesValido")
+container_invalido = NodePath("VBoxConteudoPrincipal/HBoxArgumentos/ContainerArgInvalido")
+label_conteudo_invalido = NodePath("VBoxConteudoPrincipal/HBoxArgumentos/ContainerArgInvalido/FundoFormaInvalido/LabelConteudoValido")
+label_forma_invalido = NodePath("VBoxConteudoPrincipal/HBoxArgumentos/ContainerArgInvalido/FundoFormaInvalido/LabelFormaInvalido")
+rachadura = NodePath("VBoxConteudoPrincipal/HBoxArgumentos/ContainerArgInvalido/FundoFormaInvalido/Rachadura")
+particles_invalido = NodePath("VBoxConteudoPrincipal/HBoxArgumentos/ContainerArgInvalido/ParticlesInvalido")
+header_container = NodePath("Instrucoes")
+texto_instrucoes = NodePath("Texto")
+particles_rachadura = NodePath("VBoxConteudoPrincipal/HBoxArgumentos/ContainerArgInvalido/FundoFormaInvalido/Rachadura/ParticlesRachadura")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_5devq")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="."]
+layout_direction = 4
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -48.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer2"]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 20
+
+[node name="HBox_Botoes" type="HBoxContainer" parent="HBoxContainer2/MarginContainer"]
+custom_minimum_size = Vector2(48, 48)
+layout_direction = 1
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ContainerAnterior" type="VBoxContainer" parent="HBoxContainer2/MarginContainer/HBox_Botoes"]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="Icone_Anterior" type="TextureButton" parent="HBoxContainer2/MarginContainer/HBox_Botoes/ContainerAnterior"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture_normal = ExtResource("2_o4m56")
+flip_h = true
+
+[node name="Anterior" type="Label" parent="HBoxContainer2/MarginContainer/HBox_Botoes/ContainerAnterior"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.07058824, 0, 1)
+theme_override_font_sizes/font_size = 22
+text = "Anterior"
+
+[node name="Spacer_Left" type="Control" parent="HBoxContainer2/MarginContainer/HBox_Botoes"]
+custom_minimum_size = Vector2(190, 20)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ContainerAudio" type="VBoxContainer" parent="HBoxContainer2/MarginContainer/HBox_Botoes"]
+custom_minimum_size = Vector2(64, 64)
+layout_direction = 4
+layout_mode = 2
+size_flags_horizontal = 8
+alignment = 1
+
+[node name="Icone_Audio" type="TextureButton" parent="HBoxContainer2/MarginContainer/HBox_Botoes/ContainerAudio"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+texture_normal = ExtResource("3_rofln")
+stretch_mode = 4
+
+[node name="Ativar_Desativar" type="Label" parent="HBoxContainer2/MarginContainer/HBox_Botoes/ContainerAudio"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 22
+text = "Ativar/Desativar"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Spacer_right" type="Control" parent="HBoxContainer2/MarginContainer/HBox_Botoes"]
+custom_minimum_size = Vector2(190, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ContainerProximo" type="VBoxContainer" parent="HBoxContainer2/MarginContainer/HBox_Botoes"]
+custom_minimum_size = Vector2(64, 0.64)
+layout_mode = 2
+size_flags_horizontal = 8
+alignment = 1
+
+[node name="IconeProximo" type="TextureButton" parent="HBoxContainer2/MarginContainer/HBox_Botoes/ContainerProximo"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture_normal = ExtResource("2_o4m56")
+stretch_mode = 4
+
+[node name="Proximo" type="Label" parent="HBoxContainer2/MarginContainer/HBox_Botoes/ContainerProximo"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5gm50")
+text = "Próximo"
+
+[node name="HeaderContainer" type="MarginContainer" parent="."]
+layout_mode = 0
+offset_left = 702.0
+offset_top = -2.0
+offset_right = 762.0
+offset_bottom = 58.0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HeaderContainer"]
+layout_mode = 2
+
+[node name="NumeroPagina" type="Label" parent="HeaderContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+text = "3
+
+"
+
+[node name="VBoxConteudoPrincipal" type="VBoxContainer" parent="."]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 3.0
+offset_right = 2.0
+offset_bottom = -149.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LabelTitulo" type="Label" parent="VBoxConteudoPrincipal"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("6_5gm50")
+theme_override_font_sizes/font_size = 64
+text = "			ARGUMENTOS VÁLIDOS VS INVÁLIDOS"
+horizontal_alignment = 1
+
+[node name="HBoxArgumentos" type="HBoxContainer" parent="VBoxConteudoPrincipal"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.41
+alignment = 1
+
+[node name="ContainerArgInvalido" type="Control" parent="VBoxConteudoPrincipal/HBoxArgumentos"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="FundoFormaInvalido" type="TextureRect" parent="VBoxConteudoPrincipal/HBoxArgumentos/ContainerArgInvalido"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.497
+anchor_top = 0.82600003
+anchor_right = -0.497
+anchor_bottom = 0.82600003
+offset_left = 228.351
+offset_top = -112.58203
+offset_right = 585.351
+offset_bottom = 112.41797
+texture = ExtResource("7_nwxc4")
+expand_mode = 2
+
+[node name="Rachadura" type="TextureRect" parent="VBoxConteudoPrincipal/HBoxArgumentos/ContainerArgInvalido/FundoFormaInvalido"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -35.0
+offset_top = -702.0
+offset_right = 382.0
+offset_bottom = 97.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("8_3nqmq")
+
+[node name="ParticlesRachadura" type="GPUParticles2D" parent="VBoxConteudoPrincipal/HBoxArgumentos/ContainerArgInvalido/FundoFormaInvalido/Rachadura"]
+position = Vector2(427, 417)
+texture = ExtResource("9_gmlw4")
+process_material = SubResource("ParticleProcessMaterial_6hllb")
+
+[node name="LabelConteudoValido" type="Label" parent="VBoxConteudoPrincipal/HBoxArgumentos/ContainerArgInvalido/FundoFormaInvalido"]
+layout_direction = 2
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -336.0
+offset_top = 31.0
+offset_right = -41.0
+offset_bottom = 203.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.99409693, 0.9731384, 0.9667478, 1)
+theme_override_colors/font_shadow_color = Color(0.43529412, 0.6392157, 0.6784314, 0)
+theme_override_colors/font_outline_color = Color(0.81960785, 0.5686275, 0.61960787, 1)
+theme_override_font_sizes/font_size = 23
+text = "\"Se neva, a estrada fica escorregadia. A estrada está escorregadia. Logo, nevou.\"
+"
+autowrap_mode = 3
+
+[node name="LabelFormaInvalido" type="Label" parent="VBoxConteudoPrincipal/HBoxArgumentos/ContainerArgInvalido/FundoFormaInvalido"]
+visible = false
+layout_mode = 0
+offset_left = 39.0
+offset_top = 27.0
+offset_right = 357.0
+offset_bottom = 212.0
+theme_override_font_sizes/font_size = 25
+text = "P1: Se A, então B
+P2: B
+C: Logo, A"
+
+[node name="ParticlesInvalido" type="GPUParticles2D" parent="VBoxConteudoPrincipal/HBoxArgumentos/ContainerArgInvalido"]
+position = Vector2(201, 664)
+emitting = false
+amount = 150
+texture = ExtResource("8_55gro")
+lifetime = 0.8
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_55gro")
+
+[node name="ContainerArgValido" type="Control" parent="VBoxConteudoPrincipal/HBoxArgumentos"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="FundoFormaValido" type="TextureRect" parent="VBoxConteudoPrincipal/HBoxArgumentos/ContainerArgValido"]
+layout_mode = 0
+offset_left = 141.0
+offset_top = 37.0
+offset_right = 370.0
+offset_bottom = 332.0
+texture = ExtResource("7_nwxc4")
+
+[node name="LabelConteudoValido" type="Label" parent="VBoxConteudoPrincipal/HBoxArgumentos/ContainerArgValido/FundoFormaValido"]
+layout_direction = 2
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -206.0
+offset_top = 42.0
+offset_right = -30.0
+offset_bottom = 272.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.99409693, 0.9731384, 0.9667478, 1)
+theme_override_colors/font_shadow_color = Color(0.43529412, 0.6392157, 0.6784314, 0)
+theme_override_colors/font_outline_color = Color(0.81960785, 0.5686275, 0.61960787, 1)
+theme_override_font_sizes/font_size = 23
+text = "\"Todos os peixes nadam. O salmão é um peixe. Logo, o salmão nada.\""
+autowrap_mode = 3
+
+[node name="LabelFormaValido" type="Label" parent="VBoxConteudoPrincipal/HBoxArgumentos/ContainerArgValido/FundoFormaValido"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 22.0
+offset_top = 48.0
+offset_right = -21.0
+offset_bottom = -62.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 25
+text = "P1: Se A, 
+então B
+P2: Não B; 
+C: Logo, Não A"
+
+[node name="ParticlesValido" type="GPUParticles2D" parent="VBoxConteudoPrincipal/HBoxArgumentos/ContainerArgValido"]
+position = Vector2(250, 190)
+emitting = false
+amount = 150
+texture = ExtResource("8_55gro")
+lifetime = 0.8
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_3nqmq")
+
+[node name="Texto" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 72.0
+offset_right = 525.0
+offset_bottom = 617.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_colors/selection_color = Color(0.02334401, 0.02404852, 0.014278461, 0.8)
+theme_override_font_sizes/normal_font_size = 20
+text = "A validade de um argumento não depende apenas de se as frases são fatos verdadeiros na vida real, mas sim de sua estrutura lógica.
+Válido: É impossível que as premissas sejam verdadeiras e a conclusão seja falsa ao mesmo tempo. A conclusão segue necessariamente da forma. Ex.: \"Se um carro fica sem combustível, ele para de funcionar. O meu carro ficou sem combustível. Conclusão: Logo, o meu carro parou de funcionar.\" (A conclusão é inevitável; a estrutura lógica é perfeita.)
+Inválido: A estrutura permite que as premissas sejam verdadeiras e a conclusão seja falsa, mesmo que o argumento pareça razoável. Ex.: \"Se o computador está desligado, ele está em silêncio. O computador está em silêncio. Conclusão: Logo, o computador está desligado.\" (O computador pode estar em silêncio por outros motivos, como estar no modo silencioso. A estrutura falha.)\" -->  "
+autowrap_mode = 2
+
+[node name="Instrucoes" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 468.0
+offset_top = 581.0
+offset_right = 755.0
+offset_bottom = 761.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 20
+text = " Para entender o que realmente importa na lógica, toque e segure o argumento. Observe como a estrutura lógica se mantém, enquanto o conteúdo se dispersa"
+
+[connection signal="gui_input" from="VBoxConteudoPrincipal/HBoxArgumentos/ContainerArgInvalido" to="." method="_on_container_arg_invalido_gui_input"]
+[connection signal="gui_input" from="VBoxConteudoPrincipal/HBoxArgumentos/ContainerArgValido" to="." method="_on_container_arg_valido_gui_input"]

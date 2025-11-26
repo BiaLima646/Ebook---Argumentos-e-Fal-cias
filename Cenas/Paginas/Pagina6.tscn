@@ -1,0 +1,197 @@
+[gd_scene load_steps=10 format=3 uid="uid://chbht3s11bcui"]
+
+[ext_resource type="Texture2D" uid="uid://dihun106pdcx0" path="res://Imagens/IconeSetaPreto_Redimensionado.png" id="2_0mojh"]
+[ext_resource type="Texture2D" uid="uid://bupojs72tw4ka" path="res://Imagens/AudioDesativadoPreto.png" id="2_foguw"]
+[ext_resource type="Texture2D" uid="uid://dpkp6jvradxvj" path="res://Imagens/IconeAudioPreto_Redimensionado.png" id="3_foguw"]
+[ext_resource type="Script" uid="uid://cbyf0ttd8tji8" path="res://Scripts/Pagina6.gd" id="4_0mojh"]
+[ext_resource type="Texture2D" uid="uid://dr0gaxsrb6w5x" path="res://Imagens/Icones/IconePauseBranco-40x40.png" id="5_yuxt4"]
+[ext_resource type="VideoStream" uid="uid://dh3808ch3swn6" path="res://Imagens/Vídeo-da-professora-Gisele-Secco-falácia-de-apelo-à-autoridade.ogv" id="6_dg531"]
+[ext_resource type="Texture2D" uid="uid://cifarypt8fxc7" path="res://Imagens/Pagiina6ComInteracaoo.png" id="7_dg531"]
+[ext_resource type="Texture2D" uid="uid://0um5wu82ipcs" path="res://Imagens/Icones/IconePlayBranco-75x75.png" id="8_03688"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5gm50"]
+
+[node name="Pagina6" type="Control" node_paths=PackedStringArray("icone_proxima", "icone_anterior", "icone_audio", "video_player", "botao_alternar_video")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_0mojh")
+icone_proxima = NodePath("HBoxContainer2/MarginContainer/HBox_Botoes/ContainerProximo/IconeProximo")
+icone_anterior = NodePath("HBoxContainer2/MarginContainer/HBox_Botoes/ContainerAnterior/Icone_Anterior")
+icone_audio = NodePath("HBoxContainer2/MarginContainer/HBox_Botoes/ContainerAudio/Icone_Audio")
+icone_audio_desativado = ExtResource("2_foguw")
+icone_audio_ativado = ExtResource("3_foguw")
+video_player = NodePath("Video/VideoStreamPlayer")
+botao_alternar_video = NodePath("Video/ConteinerPlayPause/Play_Pause")
+icone_play = ExtResource("8_03688")
+icone_pause = ExtResource("5_yuxt4")
+video_stream_resource = ExtResource("6_dg531")
+
+[node name="ImagemPagina" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_dg531")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="."]
+layout_direction = 4
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -48.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer2"]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 20
+
+[node name="HBox_Botoes" type="HBoxContainer" parent="HBoxContainer2/MarginContainer"]
+custom_minimum_size = Vector2(48, 48)
+layout_direction = 1
+layout_mode = 2
+
+[node name="ContainerAnterior" type="VBoxContainer" parent="HBoxContainer2/MarginContainer/HBox_Botoes"]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="Icone_Anterior" type="TextureButton" parent="HBoxContainer2/MarginContainer/HBox_Botoes/ContainerAnterior"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture_normal = ExtResource("2_0mojh")
+flip_h = true
+
+[node name="Anterior" type="Label" parent="HBoxContainer2/MarginContainer/HBox_Botoes/ContainerAnterior"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.07058824, 0, 1)
+theme_override_font_sizes/font_size = 22
+text = "Anterior"
+
+[node name="Spacer_Left" type="Control" parent="HBoxContainer2/MarginContainer/HBox_Botoes"]
+custom_minimum_size = Vector2(190, 20)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ContainerAudio" type="VBoxContainer" parent="HBoxContainer2/MarginContainer/HBox_Botoes"]
+custom_minimum_size = Vector2(64, 64)
+layout_direction = 4
+layout_mode = 2
+size_flags_horizontal = 8
+alignment = 1
+
+[node name="Icone_Audio" type="TextureButton" parent="HBoxContainer2/MarginContainer/HBox_Botoes/ContainerAudio"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+texture_normal = ExtResource("3_foguw")
+stretch_mode = 4
+
+[node name="Ativar_Desativar" type="Label" parent="HBoxContainer2/MarginContainer/HBox_Botoes/ContainerAudio"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 22
+text = "Ativar/Desativar"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Spacer_right" type="Control" parent="HBoxContainer2/MarginContainer/HBox_Botoes"]
+custom_minimum_size = Vector2(190, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ContainerProximo" type="VBoxContainer" parent="HBoxContainer2/MarginContainer/HBox_Botoes"]
+custom_minimum_size = Vector2(64, 0.64)
+layout_mode = 2
+size_flags_horizontal = 8
+alignment = 1
+
+[node name="IconeProximo" type="TextureButton" parent="HBoxContainer2/MarginContainer/HBox_Botoes/ContainerProximo"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture_normal = ExtResource("2_0mojh")
+stretch_mode = 4
+
+[node name="Proximo" type="Label" parent="HBoxContainer2/MarginContainer/HBox_Botoes/ContainerProximo"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5gm50")
+text = "Próximo"
+
+[node name="Video" type="Control" parent="."]
+anchors_preset = 0
+offset_left = 360.0
+offset_top = 415.0
+offset_right = 754.0
+offset_bottom = 873.0
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="Video"]
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stream = ExtResource("6_dg531")
+volume_db = 9.639999
+expand = true
+
+[node name="ConteinerPlayPause" type="MarginContainer" parent="Video"]
+physics_interpolation_mode = 0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.80300003
+anchor_top = -0.30800003
+anchor_right = 0.80300003
+anchor_bottom = -0.30800003
+offset_left = -37.38202
+offset_top = -37.50798
+offset_right = 37.61798
+offset_bottom = 37.49202
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Play_Pause" type="TextureButton" parent="Video/ConteinerPlayPause"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("8_03688")
+texture_pressed = ExtResource("5_yuxt4")
+stretch_mode = 5
+
+[node name="HeaderContainer" type="MarginContainer" parent="."]
+layout_mode = 0
+offset_left = 702.0
+offset_top = -2.0
+offset_right = 762.0
+offset_bottom = 58.0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HeaderContainer"]
+layout_mode = 2
+
+[node name="NumeroPagina" type="Label" parent="HeaderContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+text = "6
+"

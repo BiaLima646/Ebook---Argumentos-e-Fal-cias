@@ -1,0 +1,45 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Aplicacao_teste (24.8 - FuncionalidadePagina7)"
+run/main_scene="uid://g6rd6fha2cqu"
+config/features=PackedStringArray("4.5", "Mobile")
+config/icon="res://icon.svg"
+
+[autoload]
+
+GerenciaEbook="*res://Scripts/GerenciaEbook.gd"
+
+[display]
+
+window/size/viewport_width=768
+window/size/viewport_height=1024
+window/size/initial_position_type=0
+window/stretch/mode="canvas_items"
+window/handheld/orientation=1
+
+[input]
+
+move_acelerometro={
+"deadzone": 0.2,
+"events": []
+}
+
+[input_devices]
+
+sensors/enable_accelerometer=true
+sensors/enable_gravity=true
+
+[rendering]
+
+renderer/rendering_method="mobile"
+textures/vram_compression/import_etc2_astc=true

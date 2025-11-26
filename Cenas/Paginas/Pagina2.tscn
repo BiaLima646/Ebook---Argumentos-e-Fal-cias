@@ -1,0 +1,332 @@
+[gd_scene load_steps=17 format=3 uid="uid://cdm5oe1d07rcc"]
+
+[ext_resource type="Script" uid="uid://cd7ncootrwtty" path="res://Scripts/Pagina2.gd" id="1_sas1n"]
+[ext_resource type="Texture2D" uid="uid://bupojs72tw4ka" path="res://Imagens/AudioDesativadoPreto.png" id="2_kjd7r"]
+[ext_resource type="Texture2D" uid="uid://c11pnf0edb4n1" path="res://Imagens/Paginas_Brancas_Redimensionada.jpg" id="2_xmpcf"]
+[ext_resource type="FontFile" uid="uid://dew2t27qrgx4r" path="res://Fontes/Tokyo.ttf" id="3_bxh5q"]
+[ext_resource type="Texture2D" uid="uid://dihun106pdcx0" path="res://Imagens/IconeSetaPreto_Redimensionado.png" id="6_nhe15"]
+[ext_resource type="Texture2D" uid="uid://ci4jx1t3068uj" path="res://Imagens/IconeTriangulo.png" id="7_8s4xi"]
+[ext_resource type="Texture2D" uid="uid://dpkp6jvradxvj" path="res://Imagens/IconeAudioPreto_Redimensionado.png" id="7_kjd7r"]
+[ext_resource type="Texture2D" uid="uid://yk4mmvwbjp0y" path="res://Imagens/IconeBarraHorizontal.png" id="8_nsvl0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nux2c"]
+
+[sub_resource type="Theme" id="Theme_nhe15"]
+
+[sub_resource type="Theme" id="Theme_kjd7r"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nhe15"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5pkx2"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cugie"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gvkfa"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kjd7r"]
+
+[node name="Pagina2" type="Control" node_paths=PackedStringArray("icone_proxima", "icone_anterior", "icone_audio", "premissa_1", "premissa_2", "barra_container", "drop_zone_p1", "drop_zone_p2")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 1
+script = ExtResource("1_sas1n")
+icone_proxima = NodePath("HBoxContainer2/MarginContainer/HBox_Botoes/ContainerProximo/IconeProximo")
+icone_anterior = NodePath("HBoxContainer2/MarginContainer/HBox_Botoes/ContainerAnterior/Icone_Anterior")
+icone_audio = NodePath("HBoxContainer2/MarginContainer/HBox_Botoes/ContainerAudio/Icone_Audio")
+icone_audio_desativado = ExtResource("2_kjd7r")
+icone_audio_ativado = ExtResource("7_kjd7r")
+premissa_1 = NodePath("CanvasLayer/Premissa1")
+premissa_2 = NodePath("CanvasLayer/Premissa2")
+barra_container = NodePath("CanvasLayer/Balança/BarraContainer")
+drop_zone_p1 = NodePath("CanvasLayer/Balança/DropZone_P1")
+drop_zone_p2 = NodePath("CanvasLayer/Balança/DropZone_P2")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_xmpcf")
+
+[node name="Conteudo" type="VBoxContainer" parent="."]
+custom_minimum_size = Vector2(25, 30)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = 3.0
+offset_right = 1.0
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Titulo" type="Label" parent="Conteudo"]
+modulate = Color(0.039215688, 0.003921569, 0, 1)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0.0054585263, 0.0047803456, 0.0037386238, 0)
+theme_override_colors/font_outline_color = Color(0, 0.003921569, 0.007843138, 1)
+theme_override_fonts/font = ExtResource("3_bxh5q")
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxEmpty_nux2c")
+text = "	O QUE É UM ARGUMENTO? "
+horizontal_alignment = 1
+vertical_alignment = 3
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="."]
+layout_direction = 4
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -48.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer2"]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 20
+
+[node name="HBox_Botoes" type="HBoxContainer" parent="HBoxContainer2/MarginContainer"]
+custom_minimum_size = Vector2(48, 48)
+layout_direction = 1
+layout_mode = 2
+
+[node name="ContainerAnterior" type="VBoxContainer" parent="HBoxContainer2/MarginContainer/HBox_Botoes"]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="Icone_Anterior" type="TextureButton" parent="HBoxContainer2/MarginContainer/HBox_Botoes/ContainerAnterior"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme = SubResource("Theme_nhe15")
+texture_normal = ExtResource("6_nhe15")
+flip_h = true
+
+[node name="Anterior" type="Label" parent="HBoxContainer2/MarginContainer/HBox_Botoes/ContainerAnterior"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.07058824, 0, 1)
+theme_override_font_sizes/font_size = 22
+text = "Anterior"
+
+[node name="Spacer_Left" type="Control" parent="HBoxContainer2/MarginContainer/HBox_Botoes"]
+custom_minimum_size = Vector2(190, 20)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ContainerAudio" type="VBoxContainer" parent="HBoxContainer2/MarginContainer/HBox_Botoes"]
+custom_minimum_size = Vector2(64, 64)
+layout_direction = 4
+layout_mode = 2
+size_flags_horizontal = 8
+alignment = 1
+
+[node name="Icone_Audio" type="TextureButton" parent="HBoxContainer2/MarginContainer/HBox_Botoes/ContainerAudio"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+texture_normal = ExtResource("7_kjd7r")
+stretch_mode = 4
+
+[node name="Ativar_Desativar" type="Label" parent="HBoxContainer2/MarginContainer/HBox_Botoes/ContainerAudio"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 22
+text = "Ativar/Desativar"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Spacer_right" type="Control" parent="HBoxContainer2/MarginContainer/HBox_Botoes"]
+custom_minimum_size = Vector2(190, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ContainerProximo" type="VBoxContainer" parent="HBoxContainer2/MarginContainer/HBox_Botoes"]
+custom_minimum_size = Vector2(64, 0.64)
+layout_mode = 2
+size_flags_horizontal = 8
+alignment = 1
+
+[node name="IconeProximo" type="TextureButton" parent="HBoxContainer2/MarginContainer/HBox_Botoes/ContainerProximo"]
+z_as_relative = false
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme = SubResource("Theme_kjd7r")
+texture_normal = ExtResource("6_nhe15")
+stretch_mode = 4
+
+[node name="Proximo" type="Label" parent="HBoxContainer2/MarginContainer/HBox_Botoes/ContainerProximo"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxEmpty_nhe15")
+text = "Próximo"
+
+[node name="HeaderContainer" type="MarginContainer" parent="."]
+layout_mode = 0
+offset_left = 702.0
+offset_top = -2.0
+offset_right = 762.0
+offset_bottom = 58.0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HeaderContainer"]
+layout_mode = 2
+
+[node name="NumeroPagina" type="Label" parent="HeaderContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+text = "2
+"
+
+[node name="Texto" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 65.0
+offset_right = 492.0
+offset_bottom = 695.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 25
+theme_override_font_sizes/bold_font_size = 30
+theme_override_font_sizes/bold_italics_font_size = 30
+text = "Um argumento é um conjunto de afirmações, onde uma delas, a conclusão (Resultado final), é suportada pelas outras, chamadas de premissas (Pesos combinados para se chegar ao resultado esperado). Para um argumento ser considerado lógico, a relação entre as premissas e a conclusão precisa ser sólida. O papel das premissas é fornecer a evidência ou as razões para acreditarmos que a conclusão é verdadeira."
+
+[node name="Instrucoes" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 506.0
+offset_top = 298.0
+offset_right = 755.0
+offset_bottom = 517.0
+theme_override_colors/default_color = Color(0.011764706, 0.007843138, 0, 1)
+theme_override_font_sizes/normal_font_size = 25
+text = "Sabendo disso, arraste os pesos  para o lugar correto na balança para que a mesma fique estável!"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Balança" type="Node2D" parent="CanvasLayer"]
+
+[node name="Pivot" type="TextureRect" parent="CanvasLayer/Balança"]
+offset_left = 319.0
+offset_top = 758.0
+offset_right = 513.0
+offset_bottom = 897.0
+texture = ExtResource("7_8s4xi")
+
+[node name="BarraContainer" type="Node2D" parent="CanvasLayer/Balança"]
+position = Vector2(415, 758)
+rotation = -0.27925268
+
+[node name="Barra" type="TextureRect" parent="CanvasLayer/Balança/BarraContainer"]
+offset_left = -162.0
+offset_top = -41.0
+offset_right = 170.0
+offset_bottom = 49.0
+size_flags_stretch_ratio = 0.24
+texture = ExtResource("8_nsvl0")
+
+[node name="Conclusão" type="PanelContainer" parent="CanvasLayer/Balança/BarraContainer"]
+custom_minimum_size = Vector2(250, 50)
+offset_left = -269.48294
+offset_top = -75.41186
+offset_right = -7.4829407
+offset_bottom = 1.9837112
+pivot_offset = Vector2(130, 0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_5pkx2")
+
+[node name="ConclusaoTexto" type="Label" parent="CanvasLayer/Balança/BarraContainer/Conclusão"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42881846, 0.025549596, 0.65944254, 0.7019608)
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxEmpty_cugie")
+theme_override_styles/focus = SubResource("StyleBoxTexture_gvkfa")
+text = "\"Sócrates é mortal\""
+vertical_alignment = 3
+
+[node name="DropZone_P1" type="ColorRect" parent="CanvasLayer/Balança"]
+show_behind_parent = true
+clip_children = 1
+layout_direction = 4
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 393.00003
+offset_top = 630.00006
+offset_right = 661.0
+offset_bottom = 747.00006
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.14660765
+color = Color(0.99215686, 0.9137255, 0.9411765, 1)
+
+[node name="AreaVisual" type="Control" parent="CanvasLayer/Balança/DropZone_P1"]
+anchors_preset = 0
+offset_left = 539.0
+offset_top = 668.99994
+offset_right = 539.0
+offset_bottom = 668.99994
+rotation = -0.1308997
+
+[node name="DropZone_P2" type="ColorRect" parent="CanvasLayer/Balança"]
+clip_children = 1
+offset_left = 374.99997
+offset_top = 544.0
+offset_right = 655.62994
+offset_bottom = 643.12305
+rotation = -0.14835298
+color = Color(0.9915001, 0.9149639, 0.94027877, 1)
+
+[node name="AreaVisual" type="Control" parent="CanvasLayer/Balança/DropZone_P2"]
+anchors_preset = 0
+offset_left = 525.0
+offset_top = 573.0
+offset_right = 525.0
+offset_bottom = 573.0
+rotation = -0.1308997
+
+[node name="Premissa1" type="PanelContainer" parent="CanvasLayer"]
+offset_left = 492.0
+offset_top = 65.0
+offset_right = 749.0
+offset_bottom = 180.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_kjd7r")
+
+[node name="Label" type="Label" parent="CanvasLayer/Premissa1"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42745098, 0.02745098, 0.65882355, 0.7019608)
+theme_override_font_sizes/font_size = 23
+text = "\"Todos os seres
+ humanos são mortais\""
+
+[node name="Premissa2" type="PanelContainer" parent="CanvasLayer"]
+offset_left = 30.0
+offset_top = 548.0
+offset_right = 221.0
+offset_bottom = 683.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_kjd7r")
+
+[node name="Label" type="Label" parent="CanvasLayer/Premissa2"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42745098, 0.02745098, 0.65882355, 0.7019608)
+theme_override_font_sizes/font_size = 23
+text = "“Sócrates é 
+um ser humano”"
+
+[connection signal="pressed" from="HBoxContainer2/MarginContainer/HBox_Botoes/ContainerAnterior/Icone_Anterior" to="." method="_on_icone_anterior_pressed"]
+[connection signal="pressed" from="HBoxContainer2/MarginContainer/HBox_Botoes/ContainerProximo/IconeProximo" to="." method="_on_icone_proximo_pressed"]

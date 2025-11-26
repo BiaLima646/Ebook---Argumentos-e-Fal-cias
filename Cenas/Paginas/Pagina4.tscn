@@ -1,0 +1,378 @@
+[gd_scene load_steps=27 format=3 uid="uid://4yp8vxgkrklk"]
+
+[ext_resource type="Texture2D" uid="uid://c11pnf0edb4n1" path="res://Imagens/Paginas_Brancas_Redimensionada.jpg" id="1_6fl32"]
+[ext_resource type="Script" uid="uid://bjrncoc7xquw2" path="res://Scripts/Pagina4.gd" id="1_cv8lb"]
+[ext_resource type="Texture2D" uid="uid://dihun106pdcx0" path="res://Imagens/IconeSetaPreto_Redimensionado.png" id="2_cv8lb"]
+[ext_resource type="Texture2D" uid="uid://bupojs72tw4ka" path="res://Imagens/AudioDesativadoPreto.png" id="2_du6b4"]
+[ext_resource type="Texture2D" uid="uid://dpkp6jvradxvj" path="res://Imagens/IconeAudioPreto_Redimensionado.png" id="3_du6b4"]
+[ext_resource type="Texture2D" uid="uid://dqkvj11j64i8" path="res://Imagens/ImagensDebate/SeuMadrugaDebate-redimensionadaa.png" id="5_xgbog"]
+[ext_resource type="Texture2D" uid="uid://cj8pbjfgmkl7e" path="res://Imagens/ImagensDebate/BalaoFala__1_.png" id="6_6rwch"]
+[ext_resource type="Texture2D" uid="uid://e0gkemj2hspb" path="res://Imagens/ImagensDebate/Animacao/Redimensionadas/SeuMadrugaDebate0-redimensionada.png" id="7_23nqg"]
+[ext_resource type="Texture2D" uid="uid://1ufd216r4wdv" path="res://Imagens/ImagensDebate/CenaAcertoJoinha_Redimensionada.png" id="7_uot5i"]
+[ext_resource type="Texture2D" uid="uid://dlqdwfvi64wv" path="res://Imagens/ImagensDebate/Animacao/Redimensionadas/SeuMadrugaDebate1-redimensionada.png" id="8_rp6od"]
+[ext_resource type="Texture2D" uid="uid://c45fsyqdm504l" path="res://Imagens/ImagensDebate/Animacao/Redimensionadas/SeuMadrugaDebate2-redimensionada.png" id="9_gx6cx"]
+[ext_resource type="Texture2D" uid="uid://cbo7nl1rqpe1j" path="res://Imagens/ImagensDebate/Animacao/Redimensionadas/SeuMadrugaDebate3-redimensionada.png" id="10_y5iai"]
+[ext_resource type="Texture2D" uid="uid://76cid2f5287t" path="res://Imagens/ImagensDebate/Animacao/Redimensionadas/SeuMadrugadebate4-redimensionada.png" id="11_8k6k3"]
+[ext_resource type="Texture2D" uid="uid://bh5oqgbst3auh" path="res://Imagens/ImagensDebate/Animacao/Redimensionadas/SeuMadrugaDebate5-redimensionada.png" id="12_6mfti"]
+[ext_resource type="Texture2D" uid="uid://bwtlin4hwg4my" path="res://Imagens/ImagensDebate/AnimacaoAcerto/AnimacaoJoinha1 (1).png" id="14_6mfti"]
+[ext_resource type="Texture2D" uid="uid://dsuwfuk1gas4o" path="res://Imagens/ImagensDebate/AnimacaoAcerto/AnimacaoJoinha2 (1).png" id="15_3noar"]
+[ext_resource type="Texture2D" uid="uid://d1cbtirb42inu" path="res://Imagens/ImagensDebate/AnimacaoAcerto/AnimacaoJoinha3 (1).png" id="16_ryo7v"]
+[ext_resource type="Texture2D" uid="uid://m2xr1wd7ga52" path="res://Imagens/ImagensDebate/AnimacaoAcerto/AnimacaoJoinha4 (1).png" id="17_wd6it"]
+[ext_resource type="Texture2D" uid="uid://bh88l6s767g2k" path="res://Imagens/ImagensDebate/AnimacaoAcerto/AnimacaoJoinha5 (1).png" id="18_j7yg7"]
+
+[sub_resource type="Animation" id="Animation_uot5i"]
+resource_name = "Discussao"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CenaEstática:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("5_xgbog"), ExtResource("7_23nqg"), ExtResource("8_rp6od"), ExtResource("9_gx6cx"), ExtResource("10_y5iai"), ExtResource("11_8k6k3"), ExtResource("12_6mfti")]
+}
+
+[sub_resource type="Animation" id="Animation_3noar"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CenaEstática:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("5_xgbog")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xgbog"]
+_data = {
+&"Discussao": SubResource("Animation_uot5i"),
+&"RESET": SubResource("Animation_3noar")
+}
+
+[sub_resource type="Animation" id="Animation_ctsqh"]
+resource_name = "Joinha"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SpriteJoinha:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("7_uot5i"), ExtResource("14_6mfti"), ExtResource("15_3noar"), ExtResource("16_ryo7v"), ExtResource("17_wd6it"), ExtResource("18_j7yg7")]
+}
+
+[sub_resource type="Animation" id="Animation_t2wxe"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SpriteJoinha:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("7_uot5i")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_04tr4"]
+_data = {
+&"Joinha": SubResource("Animation_ctsqh"),
+&"RESET": SubResource("Animation_t2wxe")
+}
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5gm50"]
+
+[node name="Pagina4" type="Control" node_paths=PackedStringArray("icone_proxima", "icone_anterior", "icone_audio", "animacao_debate", "botao_seu_barriga", "botao_seu_madruga", "cena_reacao_acerto")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_cv8lb")
+icone_proxima = NodePath("HBoxContainer2/MarginContainer/HBox_Botoes/ContainerProximo/IconeProximo")
+icone_anterior = NodePath("HBoxContainer2/MarginContainer/HBox_Botoes/ContainerAnterior/Icone_Anterior")
+icone_audio = NodePath("HBoxContainer2/MarginContainer/HBox_Botoes/ContainerAudio/Icone_Audio")
+icone_audio_desativado = ExtResource("2_du6b4")
+icone_audio_ativado = ExtResource("3_du6b4")
+animacao_debate = NodePath("ContainerCenaDebate/AnimacaoDebate")
+botao_seu_barriga = NodePath("ContainerCenaDebate/BotaoSeuBarriga")
+botao_seu_madruga = NodePath("ContainerCenaDebate/BotaoSeuMadruga")
+cena_reacao_acerto = NodePath("CenaReacaoAcerto")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_6fl32")
+
+[node name="HeaderContainer" type="MarginContainer" parent="."]
+layout_mode = 0
+offset_left = 702.0
+offset_top = -2.0
+offset_right = 762.0
+offset_bottom = 58.0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HeaderContainer"]
+layout_mode = 2
+
+[node name="NumeroPagina" type="Label" parent="HeaderContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+text = "4
+"
+
+[node name="TextoExplicativoFalacia" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 10.0
+offset_top = -1.0
+offset_right = 693.0
+offset_bottom = 202.0
+theme_override_colors/default_color = Color(0.007843138, 0.023529412, 0.011764706, 1)
+theme_override_font_sizes/normal_font_size = 20
+text = "Uma falácia é um raciocínio que parece lógico e correto, mas na verdade não é. As falácias são usadas para persuadir as pessoas de forma enganosa, tornando argumentos fracos ou falsos mais convincentes. Existem vários tipos de falácias, sendo as mais comuns as formais, que têm um erro na estrutura lógica, e as informais, que têm um erro no conteúdo do argumento"
+
+[node name="Instrucao" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 423.0
+offset_top = 173.0
+offset_right = 739.0
+offset_bottom = 309.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 20
+text = "Sabendo disso, toque uma vez em cada um dos personagens  e descubra qual <NÃO> está soltando uma falácia!"
+
+[node name="ContainerCenaDebate" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 769.0
+offset_bottom = 915.0
+
+[node name="CenaEstática" type="TextureRect" parent="ContainerCenaDebate"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 197.0
+offset_top = 428.0
+offset_right = -37.0
+offset_bottom = 111.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_xgbog")
+stretch_mode = 3
+
+[node name="BotaoSeuBarriga" type="TextureButton" parent="ContainerCenaDebate"]
+layout_mode = 0
+offset_left = 449.0
+offset_top = 694.0
+offset_right = 634.0
+offset_bottom = 891.0
+
+[node name="BotaoSeuMadruga" type="TextureButton" parent="ContainerCenaDebate"]
+layout_mode = 0
+offset_left = 258.0
+offset_top = 630.0
+offset_right = 434.0
+offset_bottom = 864.0
+
+[node name="BaloesFalaSeuMadruga" type="TextureRect" parent="ContainerCenaDebate"]
+layout_mode = 0
+offset_left = -24.0
+offset_top = 195.0
+offset_right = 428.0
+offset_bottom = 685.0
+texture = ExtResource("6_6rwch")
+flip_h = true
+
+[node name="Fala" type="Label" parent="ContainerCenaDebate/BaloesFalaSeuMadruga"]
+layout_mode = 0
+offset_left = 42.395016
+offset_top = 82.71658
+offset_right = 309.60452
+offset_bottom = 407.7477
+rotation = -0.14835298
+theme_override_colors/font_color = Color(0.00692416, 0.007345124, 0.0014439635, 1)
+theme_override_font_sizes/font_size = 18
+text = "Seu Barriga, mas o senhor está sempre reclamando que não consegue emagrecer! Como pode um homem que não consegue nem controlar a própria dieta querer controlar minhas finanças? Primeiro o senhor emagrece, depois a gente conversa sobre o aluguel!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="BaloesFalaSeuBarriga" type="TextureRect" parent="ContainerCenaDebate"]
+layout_mode = 0
+offset_left = 386.99997
+offset_top = 456.0
+offset_right = 734.4903
+offset_bottom = 760.42267
+rotation = -0.44331363
+texture = ExtResource("6_6rwch")
+
+[node name="Label" type="Label" parent="ContainerCenaDebate/BaloesFalaSeuBarriga"]
+layout_mode = 0
+offset_left = 100.16025
+offset_top = 7.326782
+offset_right = 310.17944
+offset_bottom = 250.2934
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "Seu Madruga, o aluguel! quatorze meses! Pague-me ou terá que sair da vila!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="AnimacaoDebate" type="AnimationPlayer" parent="ContainerCenaDebate"]
+libraries = {
+&"": SubResource("AnimationLibrary_xgbog")
+}
+
+[node name="CenaReacaoAcerto" type="Control" parent="."]
+visible = false
+layout_direction = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SpriteJoinha" type="TextureRect" parent="CenaReacaoAcerto"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_uot5i")
+
+[node name="AnimacaoJoinha" type="AnimationPlayer" parent="CenaReacaoAcerto"]
+libraries = {
+&"": SubResource("AnimationLibrary_04tr4")
+}
+
+[node name="MensagemReacaoAcerto" type="Label" parent="CenaReacaoAcerto"]
+layout_mode = 0
+offset_left = 53.0
+offset_top = 18.0
+offset_right = 725.0
+offset_bottom = 205.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 39
+text = "Você conseguiu identificar a falácia!"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="."]
+layout_direction = 4
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -29.0
+offset_top = -139.0
+offset_right = 29.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer2"]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 20
+
+[node name="HBox_Botoes" type="HBoxContainer" parent="HBoxContainer2/MarginContainer"]
+custom_minimum_size = Vector2(48, 48)
+layout_direction = 1
+layout_mode = 2
+
+[node name="ContainerAnterior" type="VBoxContainer" parent="HBoxContainer2/MarginContainer/HBox_Botoes"]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="Icone_Anterior" type="TextureButton" parent="HBoxContainer2/MarginContainer/HBox_Botoes/ContainerAnterior"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture_normal = ExtResource("2_cv8lb")
+flip_h = true
+
+[node name="Anterior" type="Label" parent="HBoxContainer2/MarginContainer/HBox_Botoes/ContainerAnterior"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.07058824, 0, 1)
+theme_override_font_sizes/font_size = 22
+text = "Anterior"
+
+[node name="Spacer_Left" type="Control" parent="HBoxContainer2/MarginContainer/HBox_Botoes"]
+custom_minimum_size = Vector2(190, 20)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ContainerAudio" type="VBoxContainer" parent="HBoxContainer2/MarginContainer/HBox_Botoes"]
+custom_minimum_size = Vector2(64, 64)
+layout_direction = 4
+layout_mode = 2
+size_flags_horizontal = 8
+alignment = 1
+
+[node name="Icone_Audio" type="TextureButton" parent="HBoxContainer2/MarginContainer/HBox_Botoes/ContainerAudio"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+texture_normal = ExtResource("3_du6b4")
+stretch_mode = 4
+
+[node name="Ativar_Desativar" type="Label" parent="HBoxContainer2/MarginContainer/HBox_Botoes/ContainerAudio"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 22
+text = "Ativar/Desativar"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Spacer_right" type="Control" parent="HBoxContainer2/MarginContainer/HBox_Botoes"]
+custom_minimum_size = Vector2(190, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ContainerProximo" type="VBoxContainer" parent="HBoxContainer2/MarginContainer/HBox_Botoes"]
+custom_minimum_size = Vector2(64, 0.64)
+layout_mode = 2
+size_flags_horizontal = 8
+alignment = 1
+
+[node name="IconeProximo" type="TextureButton" parent="HBoxContainer2/MarginContainer/HBox_Botoes/ContainerProximo"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture_normal = ExtResource("2_cv8lb")
+stretch_mode = 4
+
+[node name="Proximo" type="Label" parent="HBoxContainer2/MarginContainer/HBox_Botoes/ContainerProximo"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5gm50")
+text = "Próximo"
